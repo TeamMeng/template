@@ -2,8 +2,6 @@
 name = "template"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
-authors = ["{{authors}}"]
 license = "MIT"
 
 [dependencies]
@@ -15,7 +13,6 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 unsafe_code = "warn"
 
 [lints.clippy]
-all = { level = "warn", priority = -1 }
 dbg_macro = "warn"
 todo = "warn"
 unwrap_used = "warn"
@@ -23,4 +20,3 @@ unwrap_used = "warn"
 [profile.release]
 lto = "thin"
 codegen-units = 1
-strip = "symbols"

@@ -4,8 +4,8 @@ cargo_generate_version = ">=0.20.0"
 # - build.yml relies on GitHub's own `${{ }}` expression syntax
 exclude = [".github/workflows/build.yml"]
 # Kept out of generated projects:
-# - CHANGELOG.md / Cargo.lock are template bookkeeping
+# - Cargo.lock is template bookkeeping
 # - generate.yml only makes sense here: generated projects have no
 #   cargo-generate.toml, so a self-generation job would fail to render
 #   build.yml (`${{ }}`) and cliff.toml (git-cliff's Tera syntax)
-ignore = [".github/workflows/generate.yml", "CHANGELOG.md", "Cargo.lock"]
+ignore = [".github/workflows/generate.yml", "Cargo.lock"]
