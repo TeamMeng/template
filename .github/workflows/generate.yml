@@ -40,6 +40,9 @@ jobs:
           ! grep -Eq '\{\{(project-name|authors)\}\}' \
             "$RUNNER_TEMP/generated/smoke/Cargo.toml" \
             "$RUNNER_TEMP/generated/smoke/cliff.toml"
+          # Year and author name (email stripped) are rendered by Liquid
+          grep -Eq '^Copyright \(c\) [0-9]{4} CI$' \
+            "$RUNNER_TEMP/generated/smoke/LICENSE"
           test ! -e "$RUNNER_TEMP/generated/smoke/Cargo.lock"
           test ! -e "$RUNNER_TEMP/generated/smoke/.github/workflows/generate.yml"
           # prek's --all-files only sees tracked files
