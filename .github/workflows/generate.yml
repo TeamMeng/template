@@ -52,7 +52,7 @@ jobs:
           workspaces: "${{ runner.temp }}/generated/smoke -> target"
       # Same hooks the generated project's own CI runs (see build.yml)
       - name: Verify generated project
-        uses: j178/prek-action@v3.1.2
+        uses: j178/prek-action@v3.1.3
         with:
           working-directory: ${{ runner.temp }}/generated/smoke
           extra-args: --all-files --stage pre-push
